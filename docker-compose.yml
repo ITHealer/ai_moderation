@@ -1,0 +1,132 @@
+services:
+  # ============================================================================
+  # REDIS - Message Queue & Cache
+  # ============================================================================
+  wayjet_redis:
+    image: redis:7-alpine
+    container_name: wayjet_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      # Windows path mapping
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 2gb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - public-network
+    restart: unless-stopped
+
+  # ============================================================================
+  # FASTAPI APP - Main Moderation API
+  # ============================================================================
+  fastapi_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi_moderation_app
+    ports:
+      - "8999:8999"
+    env_file: .env
+    environment:
+      - POLICY_FILE_PATH=/app/config/policies.json
+      - POLICY_LOAD_MODE=custom_only
+    # Logging
+      - LOG_WORKER_ACTIVITY=true
+      - LOG_PROGRESS_INTERVAL=5
+    volumes:
+      - ./src:/app/src
+      # Config files (Windows → Container)
+      - ./src/config/policies.json:/app/src/config/policies.json:ro
+      
+      # Data directory
+      - ./data:/app/data
+      
+      # Output directory for keyframes
+      # - D:\hongthai\projects\ai-moderation\src\outputs:/app/outputs
+      
+      # Logs
+      # - ./logs:/app/logs
+  
+    depends_on:
+      wayjet_redis:
+        condition: service_healthy
+    
+    command: python -m uvicorn src.api.v1.content_moderation:app --host 0.0.0.0 --port 8999
+
+    networks:
+      - public-network
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8999/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    
+    restart: unless-stopped
+
+  # ============================================================================
+  # QUEUE WORKERS - Process Webhook Jobs (NEW)
+  # ============================================================================
+  moderation_workers:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: moderation_queue_workers
+    command: ["python", "-u", "-m", "src.scripts.start_workers"] 
+    env_file: .env 
+    environment:
+      - PYTHONUNBUFFERED=1
+      - POLICY_FILE_PATH=/app/config/policies.json
+      - POLICY_LOAD_MODE=custom_only
+    volumes:
+      # Config files
+      - ./src/config/policies.json:/app/src/config/policies.json:ro
+      - ./src:/app/src
+      # Logs
+      # - ./logs:/app/logs
+    depends_on:
+      fastapi_app:
+        condition: service_healthy
+      wayjet_redis:
+        condition: service_healthy
+    
+    networks:
+      - public-network
+    
+    restart: unless-stopped
+
+  # ============================================================================
+  # REDIS COMMANDER - Web UI for Redis (Development/Debug)
+  # ============================================================================
+  redis_commander:
+    image: rediscommander/redis-commander:latest
+    container_name: redis_commander
+    environment:
+      - REDIS_HOSTS=moderation:wayjet_redis:6379:0, comment:wayjet_redis:6379:1, recommend:wayjet_redis:6379:2
+    ports:
+      - "8081:8081"
+    depends_on:
+      - wayjet_redis
+    networks:
+      - public-network
+    restart: unless-stopped
+
+# ============================================================================
+# VOLUMES
+# ============================================================================
+volumes:
+  redis_data:
+    driver: local
+
+# ============================================================================
+# NETWORKS
+# ============================================================================
+networks:
+  public-network:
+    external: true
+    name: nginx_public-network

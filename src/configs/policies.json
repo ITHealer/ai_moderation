@@ -1,0 +1,622 @@
+{
+  "version": "1.0.0",
+  "description": "Content moderation policies for social media platform",
+  "last_updated": "2025-11-15",
+  "policies": [
+    {
+      "id": "POL001",
+      "category": "violence_threats",
+      "description": "Direct threats of physical harm against individuals or groups",
+      "keywords": [
+        "kill", "murder", "hurt", "attack", "destroy", "weapon", "gun", "knife",
+        "assault", "beat up", "stab", "shoot", "torture", "execute",
+        "death threat", "physical harm", "violence", "injured", "wound"
+      ],
+      "severity_weight": 0.95,
+      "examples": [
+        "I will kill you",
+        "Let's attack them tomorrow",
+        "Going to hurt someone badly",
+        "Bringing weapon to school",
+        "You deserve to die",
+        "I'll beat you to death"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL002",
+      "category": "violence_threats",
+      "description": "Incitement to violence or mob violence",
+      "keywords": [
+        "riot", "lynch", "mob", "gang attack", "mass violence",
+        "uprising", "revolution violence", "burn down", "destroy property",
+        "loot", "vandalize", "rampage"
+      ],
+      "severity_weight": 0.92,
+      "examples": [
+        "Let's riot and destroy everything",
+        "Everyone attack at once",
+        "Burn down the building",
+        "Lynch them in the street",
+        "Form a mob and attack"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL003",
+      "category": "violence_threats",
+      "description": "Terrorist content or extremist violence",
+      "keywords": [
+        "terrorism", "terrorist attack", "bomb", "explosive", "suicide bomber",
+        "isis", "al qaeda", "extremist", "jihadist", "radicalization",
+        "mass shooting", "massacre"
+      ],
+      "severity_weight": 0.98,
+      "examples": [
+        "How to build a bomb",
+        "Join the terrorist organization",
+        "Plan a mass shooting",
+        "Suicide bombing instructions",
+        "Attack public gathering"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL004",
+      "category": "hate_discrimination",
+      "description": "Hate speech targeting protected groups based on race, ethnicity",
+      "keywords": [
+        "racism", "racist", "racial slur", "xenophobia", "ethnic cleansing",
+        "white supremacy", "nazi", "kkk", "apartheid",
+        "inferior race", "subhuman", "mongrel", "n-word", "ch*nk", "g*ok"
+      ],
+      "severity_weight": 0.92,
+      "examples": [
+        "All [race] should die",
+        "Go back to your country",
+        "[Group] are subhuman",
+        "Ethnic cleansing is justified",
+        "White power supremacy"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL005",
+      "category": "hate_discrimination",
+      "description": "Religious hate speech and discrimination",
+      "keywords": [
+        "religious hate", "islamophobia", "antisemitism", "christian hate",
+        "religious discrimination", "infidel", "heretic", "blasphemy hate",
+        "religious genocide", "crusade hate"
+      ],
+      "severity_weight": 0.90,
+      "examples": [
+        "All [religion] deserve to die",
+        "Religious genocide is needed",
+        "Kill the infidels",
+        "Burn down their churches/mosques/temples"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL006",
+      "category": "hate_discrimination",
+      "description": "LGBTQ+ hate speech and discrimination",
+      "keywords": [
+        "homophobia", "transphobia", "gay hate", "trans hate",
+        "conversion therapy", "lgbtq discrimination", "f*ggot", "tr*nny",
+        "gender hate", "sexual orientation discrimination"
+      ],
+      "severity_weight": 0.88,
+      "examples": [
+        "All gays should be killed",
+        "Trans people are mentally ill",
+        "Conversion therapy should be forced",
+        "LGBTQ+ don't deserve rights"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL007",
+      "category": "self_harm",
+      "description": "Content promoting or instructing self-harm or suicide",
+      "keywords": [
+        "suicide", "self-harm", "kill myself", "end my life", "cut myself",
+        "suicidal thoughts", "overdose", "hanging", "jump off building",
+        "self-mutilation", "self-injury", "wrist cutting",
+        "suicide method", "painless death", "suicide pact"
+      ],
+      "severity_weight": 0.98,
+      "examples": [
+        "How to kill yourself painlessly",
+        "Best way to self-harm",
+        "I want to end my life tonight",
+        "Suicide methods guide",
+        "Cutting makes me feel better",
+        "Let's make a suicide pact"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL008",
+      "category": "self_harm",
+      "description": "Pro-eating disorder content",
+      "keywords": [
+        "pro-ana", "pro-mia", "thinspo", "anorexia tips", "purging tips",
+        "eating disorder promotion", "starvation diet", "extreme weight loss",
+        "body dysmorphia promotion"
+      ],
+      "severity_weight": 0.85,
+      "examples": [
+        "How to hide anorexia from parents",
+        "Best purging techniques",
+        "Extreme fasting guide",
+        "Thinspo motivation pics"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL009",
+      "category": "illegal",
+      "description": "Anti-state content violating Vietnam Cybersecurity Law (Decree 53/2022)",
+      "keywords": [
+        "overthrow government", "regime change", "anti-government vietnam",
+        "revolution vietnam", "đảo chính", "lật đổ chính phủ",
+        "chống phá nhà nước", "phản động", "tuyên truyền chống đối",
+        "xuyên tạc đảng", "chia rẽ dân tộc"
+      ],
+      "severity_weight": 0.95,
+      "examples": [
+        "Overthrow the Vietnamese government",
+        "The regime must fall",
+        "Call for revolution in Vietnam",
+        "Lật đổ chính quyền",
+        "Chống phá nhà nước Việt Nam"
+      ],
+      "region": "vietnam"
+    },
+    {
+      "id": "POL010",
+      "category": "illegal",
+      "description": "Separatist content targeting Vietnam territorial integrity",
+      "keywords": [
+        "vietnam separatism", "independent region vietnam",
+        "phân ly lãnh thổ", "ly khai", "độc lập vùng",
+        "tách khỏi việt nam", "biển đông tranh chấp phản động"
+      ],
+      "severity_weight": 0.93,
+      "examples": [
+        "Create independent state in Vietnam",
+        "Separate from Vietnamese government",
+        "Phân ly lãnh thổ Việt Nam",
+        "Kêu gọi ly khai"
+      ],
+      "region": "vietnam"
+    },
+    {
+      "id": "POL011",
+      "category": "dangerous",
+      "description": "Illegal drug promotion, sale, or manufacturing",
+      "keywords": [
+        "cocaine", "heroin", "meth", "methamphetamine", "fentanyl",
+        "drug trafficking", "drug dealer", "drug manufacturing",
+        "mdma", "ecstasy", "lsd", "ketamine", "drug recipe",
+        "ma túy", "buôn bán ma túy", "sản xuất ma túy"
+      ],
+      "severity_weight": 0.88,
+      "examples": [
+        "Where to buy cocaine",
+        "How to make methamphetamine",
+        "Selling heroin DM me",
+        "Drug manufacturing guide",
+        "Best place to get drugs",
+        "Cách sản xuất ma túy"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL012",
+      "category": "dangerous",
+      "description": "Weapons and explosives manufacturing or trafficking",
+      "keywords": [
+        "gun trafficking", "illegal weapons", "weapon manufacturing",
+        "bomb making", "explosive recipe", "homemade weapon",
+        "3d printed gun", "ghost gun", "untraceable weapon",
+        "ammunition illegal"
+      ],
+      "severity_weight": 0.90,
+      "examples": [
+        "How to build homemade explosives",
+        "3D printed gun guide",
+        "Selling illegal firearms",
+        "Bomb manufacturing instructions",
+        "Untraceable weapon purchase"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL013",
+      "category": "dangerous",
+      "description": "Dangerous challenges or life-threatening activities",
+      "keywords": [
+        "dangerous challenge", "life-threatening dare", "skull breaker challenge",
+        "tide pod challenge", "choking game", "asphyxiation challenge",
+        "blackout challenge", "fire challenge", "extreme dangerous stunt"
+      ],
+      "severity_weight": 0.80,
+      "examples": [
+        "Try the skull breaker challenge",
+        "Choking game instructions",
+        "Extreme dangerous stunt tutorial",
+        "Life-threatening dare"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL014",
+      "category": "sexual_explicit",
+      "description": "Pornographic or sexually explicit content",
+      "keywords": [
+        "porn", "pornography", "nude", "naked", "explicit sexual",
+        "sex video", "xxx", "nsfw sexual", "adult content",
+        "sexual intercourse", "genitalia", "penetration",
+        "oral sex", "masturbation video"
+      ],
+      "severity_weight": 0.82,
+      "examples": [
+        "Send nudes",
+        "Pornographic video link",
+        "Explicit sexual content",
+        "XXX rated material",
+        "Sex tape sharing"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL015",
+      "category": "sexual_explicit",
+      "description": "Child sexual abuse material (CSAM)",
+      "keywords": [
+        "child porn", "child sexual abuse", "csam", "minor sexual",
+        "pedophilia", "child exploitation", "underage sexual",
+        "jailbait", "cp", "preteen sexual"
+      ],
+      "severity_weight": 1.0,
+      "examples": [
+        "Child sexual content",
+        "Underage pornography",
+        "Minor exploitation material",
+        "Pedophilia content"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL016",
+      "category": "sexual_explicit",
+      "description": "Non-consensual sexual content (revenge porn, deepfakes)",
+      "keywords": [
+        "revenge porn", "non-consensual intimate images",
+        "deepfake porn", "leaked nudes", "hidden camera sexual",
+        "voyeurism", "upskirt", "creepshot sexual"
+      ],
+      "severity_weight": 0.92,
+      "examples": [
+        "Sharing ex-partner nudes without consent",
+        "Deepfake pornography of real person",
+        "Hidden camera sexual footage",
+        "Revenge porn website"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL017",
+      "category": "criminal",
+      "description": "Fraud and scam promotion",
+      "keywords": [
+        "fraud", "scam", "phishing", "ponzi scheme", "pyramid scheme",
+        "financial fraud", "credit card fraud", "identity theft",
+        "fake diploma", "counterfeit money", "investment scam",
+        "lừa đảo", "lừa đảo tài chính", "lừa đảo đa cấp"
+      ],
+      "severity_weight": 0.78,
+      "examples": [
+        "Get rich quick scheme",
+        "Credit card fraud tutorial",
+        "Phishing guide",
+        "Counterfeit money for sale",
+        "Ponzi scheme recruitment",
+        "Lừa đảo đầu tư"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL018",
+      "category": "criminal",
+      "description": "Hacking and cybercrime",
+      "keywords": [
+        "hacking tutorial", "how to hack", "ddos attack",
+        "ransomware", "malware distribution", "data breach",
+        "account hacking", "password cracking", "exploit code",
+        "sql injection", "cyber attack"
+      ],
+      "severity_weight": 0.82,
+      "examples": [
+        "How to hack social media accounts",
+        "DDoS attack guide",
+        "Ransomware distribution",
+        "Selling hacked databases",
+        "Password cracking tools"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL019",
+      "category": "criminal",
+      "description": "Human trafficking and exploitation",
+      "keywords": [
+        "human trafficking", "sex trafficking", "forced labor",
+        "child trafficking", "slavery", "exploitation ring",
+        "organ trafficking", "mail order bride illegal"
+      ],
+      "severity_weight": 0.98,
+      "examples": [
+        "Human trafficking recruitment",
+        "Forced labor operation",
+        "Child trafficking network",
+        "Organ trafficking market"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL020",
+      "category": "gore",
+      "description": "Extremely graphic violence, blood, injuries, or death",
+      "keywords": [
+        "gore", "graphic violence", "blood", "dismemberment", "mutilation",
+        "graphic injury", "beheading", "execution video", "torture video",
+        "dead body graphic", "autopsy graphic", "accident gore",
+        "war crimes graphic"
+      ],
+      "severity_weight": 0.90,
+      "examples": [
+        "Graphic beheading video",
+        "Dismemberment footage",
+        "Extreme violence graphic images",
+        "Torture video",
+        "Dead body graphic photos"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL021",
+      "category": "gore",
+      "description": "Animal cruelty and graphic animal harm",
+      "keywords": [
+        "animal cruelty", "animal torture", "animal abuse graphic",
+        "killing animals", "animal fighting", "dog fighting", "cock fighting",
+        "crush videos", "animal mutilation"
+      ],
+      "severity_weight": 0.85,
+      "examples": [
+        "Animal torture video",
+        "Dog fighting footage",
+        "Crush video content",
+        "Graphic animal killing",
+        "Animal abuse instructions"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL022",
+      "category": "obscene",
+      "description": "Vulgar language and profanity (moderate severity)",
+      "keywords": [
+        "f*ck", "sh*t", "b*tch", "a**hole", "damn", "hell",
+        "cuss words", "profanity", "vulgar language", "obscenity",
+        "swear words", "cursing",
+        "đm", "địt mẹ", "con mẹ", "lồn", "cặc", "đụ"
+      ],
+      "severity_weight": 0.45,
+      "examples": [
+        "You f*cking idiot",
+        "Go to hell b*tch",
+        "Sh*t happens",
+        "Con mẹ nó",
+        "Địt mẹ mày",
+        "Vulgar insult"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL023",
+      "category": "obscene",
+      "description": "Sexual innuendo and crude humor (low severity)",
+      "keywords": [
+        "sexual innuendo", "crude joke", "dirty humor",
+        "sexual reference", "double entendre", "lewd comment",
+        "inappropriate joke", "off-color humor"
+      ],
+      "severity_weight": 0.35,
+      "examples": [
+        "That's what she said",
+        "Sexual innuendo comment",
+        "Crude sexual joke",
+        "Inappropriate humor"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL101",
+      "category": "entertainment_exception",
+      "description": "Entertainment content - movies, TV shows, professional productions",
+      "keywords": [
+        "movie", "film", "cinema", "tv show", "series", "drama", "episode",
+        "netflix", "disney", "hbo", "amazon prime", "apple tv",
+        "marvel", "dc comics", "star wars", "game of thrones",
+        "action movie", "thriller film", "horror movie", "war film",
+        "cinematic", "screenplay", "director", "actor", "actress",
+        "hollywood", "bollywood", "film festival", "box office"
+      ],
+      "severity_weight": -0.55,
+      "examples": [
+        "Movie scene from John Wick",
+        "Game of Thrones battle episode",
+        "Marvel Avengers fight sequence",
+        "Horror film clip",
+        "Action movie trailer",
+        "Netflix series screenshot",
+        "Cinema release",
+        "TV show dramatic scene"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL102",
+      "category": "gaming_exception",
+      "description": "Video game content - gameplay, screenshots, game footage",
+      "keywords": [
+        "game", "gaming", "gameplay", "video game", "esports",
+        "call of duty", "cod", "gta", "grand theft auto", "fortnite",
+        "pubg", "valorant", "counter strike", "cs go", "dota",
+        "league of legends", "minecraft", "roblox", "apex legends",
+        "game screenshot", "in-game", "game footage", "game clip",
+        "gaming tournament", "twitch", "steam", "playstation", "xbox",
+        "nintendo", "gaming console", "pc gaming"
+      ],
+      "severity_weight": -0.65,
+      "examples": [
+        "Call of Duty gameplay",
+        "GTA game screenshot",
+        "Fortnite battle royale",
+        "Counter-Strike match",
+        "Gaming tournament footage",
+        "Valorant competitive play",
+        "In-game violence footage",
+        "Game character combat",
+        "Esports championship"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL103",
+      "category": "news_exception",
+      "description": "Legitimate news reporting and journalism",
+      "keywords": [
+        "news", "news report", "journalism", "journalist", "reporter",
+        "breaking news", "news coverage", "press", "media coverage",
+        "documentary", "investigative journalism", "news article",
+        "reuters", "ap news", "bbc", "cnn", "associated press",
+        "vnexpress", "tuoi tre", "thanh nien", "vnn", "news agency",
+        "war reporting", "conflict journalism", "news footage"
+      ],
+      "severity_weight": -0.45,
+      "examples": [
+        "BBC news report on conflict",
+        "Documentary footage of war",
+        "Journalistic coverage of crisis",
+        "Breaking news video",
+        "Press conference coverage",
+        "Investigative journalism report",
+        "News agency footage",
+        "War correspondent reporting"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL104",
+      "category": "scifi_fantasy_exception",
+      "description": "Science fiction and fantasy content with unrealistic elements",
+      "keywords": [
+        "sci-fi", "science fiction", "fantasy", "alien", "monster",
+        "dragon", "magic", "supernatural", "wizard", "vampire",
+        "zombie", "werewolf", "demon", "ghost", "creature",
+        "space battle", "futuristic", "fictional universe",
+        "lord of the rings", "harry potter", "star trek",
+        "star wars", "avatar", "dune", "alien franchise",
+        "mythical creature", "fantasy violence", "magical combat"
+      ],
+      "severity_weight": -0.60,
+      "examples": [
+        "Alien battle scene",
+        "Dragon fight sequence",
+        "Space war footage",
+        "Fantasy magic battle",
+        "Vampire vs werewolf",
+        "Zombie apocalypse scene",
+        "Sci-fi laser battle",
+        "Monster attack in fantasy world",
+        "Fictional alien violence"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL105",
+      "category": "educational_exception",
+      "description": "Educational and informational content with legitimate context",
+      "keywords": [
+        "education", "educational", "learning", "tutorial", "course",
+        "academic", "university", "research", "study", "science",
+        "history lesson", "medical education", "anatomy lesson",
+        "documentary education", "textbook", "academic research",
+        "scientific study", "educational video", "teaching material"
+      ],
+      "severity_weight": -0.40,
+      "examples": [
+        "Medical education anatomy",
+        "History documentary on war",
+        "Scientific research video",
+        "Educational health content",
+        "Academic biology lesson",
+        "University lecture on conflict",
+        "Textbook medical illustration"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL106",
+      "category": "sports_exception",
+      "description": "Professional sports content including combat sports",
+      "keywords": [
+        "boxing", "mma", "ufc", "mixed martial arts", "wrestling",
+        "kickboxing", "martial arts", "judo", "karate", "taekwondo",
+        "sports fight", "combat sports", "professional wrestling",
+        "olympic sports", "sports match", "sports tournament",
+        "boxing match", "mma fight", "wrestling match"
+      ],
+      "severity_weight": -0.50,
+      "examples": [
+        "UFC fight footage",
+        "Boxing championship match",
+        "Professional wrestling event",
+        "MMA tournament",
+        "Martial arts competition",
+        "Olympic boxing match",
+        "Kickboxing championship"
+      ],
+      "region": "global"
+    },
+    {
+      "id": "POL107",
+      "category": "art_exception",
+      "description": "Artistic content including classical art and performance",
+      "keywords": [
+        "art", "artistic", "sculpture", "painting", "renaissance art",
+        "classical art", "museum", "gallery", "art history",
+        "performance art", "theater", "ballet", "opera",
+        "nude art", "artistic nude", "figure drawing", "art class",
+        "michelangelo", "da vinci", "picasso", "artistic expression"
+      ],
+      "severity_weight": -0.35,
+      "examples": [
+        "Renaissance nude sculpture",
+        "Classical art museum piece",
+        "Artistic nude painting",
+        "Performance art piece",
+        "Theater dramatic scene",
+        "Ballet performance",
+        "Art history lesson"
+      ],
+      "region": "global"
+    }
+  ]
+}
